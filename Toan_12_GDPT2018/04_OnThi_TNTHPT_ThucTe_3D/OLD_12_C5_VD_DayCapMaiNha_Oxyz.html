@@ -1,0 +1,1275 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Toán 12 Oxyz 3D — Dây cáp chống sét | Cô Ngọc Toán trường Nguyễn Du</title>
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg-app: #f4f7fb;
+      --bg-panel: #ffffff;
+      --bg-subtle: #eef3fa;
+      --bg-card-active: #eff6ff;
+      --border: #d8e2ef;
+      --border-active: #2563eb;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --accent: #2563eb;
+      --accent-hover: #1d4ed8;
+      --accent-gold: #b45309;
+      --gold-bg: #fef3c7;
+      --gold-border: #f59e0b;
+      --success: #059669;
+      --success-bg: #ecfdf5;
+      --warn: #d97706;
+      --warn-bg: #fffbeb;
+      --danger: #dc2626;
+      --danger-bg: #fef2f2;
+      --shadow: 0 8px 28px rgba(15, 23, 42, 0.08);
+      --brand-grad: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
+    }
+
+    [data-theme="dark"] {
+      --bg-app: #0b1120;
+      --bg-panel: #111827;
+      --bg-subtle: #1e293b;
+      --bg-card-active: #172554;
+      --border: #293548;
+      --border-active: #60a5fa;
+      --text-main: #f1f5f9;
+      --text-muted: #cbd5e1;
+      --accent: #3b82f6;
+      --accent-hover: #60a5fa;
+      --accent-gold: #fbbf24;
+      --gold-bg: rgba(245, 158, 11, 0.14);
+      --gold-border: #f59e0b;
+      --success: #34d399;
+      --success-bg: rgba(16, 185, 129, 0.15);
+      --warn: #fbbf24;
+      --warn-bg: rgba(245, 158, 11, 0.14);
+      --danger: #f87171;
+      --danger-bg: rgba(239, 68, 68, 0.15);
+      --shadow: 0 10px 32px rgba(0, 0, 0, 0.45);
+      --brand-grad: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Be Vietnam Pro', system-ui, -apple-system, sans-serif;
+      background: var(--bg-app);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+
+    .topbar {
+      background: var(--brand-grad);
+      color: #ffffff;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      box-shadow: 0 3px 14px rgba(15, 23, 42, 0.18);
+      z-index: 20;
+    }
+
+    .brand-group { display: flex; flex-direction: column; gap: 3px; }
+
+    .brand-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: #fde68a;
+    }
+
+    .brand-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #fbbf24;
+      box-shadow: 0 0 8px #fbbf24;
+    }
+
+    .page-title { font-size: 1.08rem; font-weight: 700; line-height: 1.3; }
+
+    .toolbar { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+    .top-btn {
+      appearance: none;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      background: rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+      padding: 8px 13px;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.18s ease;
+    }
+
+    .top-btn:hover { background: rgba(255, 255, 255, 0.24); transform: translateY(-1px); }
+    .top-btn.active-warn { background: #f59e0b; border-color: #fbbf24; color: #111827; }
+
+    .workspace {
+      flex: 1;
+      display: grid;
+      grid-template-columns: minmax(355px, 43%) 1fr;
+      gap: 16px;
+      padding: 16px;
+      max-width: 1720px;
+      width: 100%;
+      margin: 0 auto;
+      height: calc(100vh - 68px);
+      min-height: 620px;
+    }
+
+    .left-pane {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+
+    .card {
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 15px 17px;
+      box-shadow: var(--shadow);
+      transition: background 0.25s ease, border-color 0.25s ease;
+    }
+
+    .meta-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+
+    .tag {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--bg-subtle);
+      color: var(--accent);
+      border: 1px solid var(--border);
+    }
+
+    .tag.gold {
+      background: var(--gold-bg);
+      color: var(--accent-gold);
+      border-color: var(--gold-border);
+    }
+
+    .problem-text { font-size: 0.93rem; line-height: 1.65; color: var(--text-main); }
+
+    .problem-question {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-left: 4px solid var(--accent);
+      background: var(--bg-subtle);
+      border-radius: 0 8px 8px 0;
+      font-weight: 600;
+      font-size: 0.93rem;
+    }
+
+    .checker-card {
+      border: 1.5px solid var(--border);
+      background: var(--bg-panel);
+      border-radius: 14px;
+      padding: 14px 17px;
+      box-shadow: var(--shadow);
+    }
+
+    .checker-title {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 9px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .checker-hint-sub { font-size: 0.74rem; font-weight: 500; color: var(--text-muted); }
+    .checker-row { display: flex; gap: 8px; align-items: stretch; }
+
+    .checker-input {
+      flex: 1;
+      padding: 9px 13px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: var(--bg-subtle);
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.96rem;
+      font-weight: 700;
+      outline: none;
+    }
+
+    .checker-input:focus { border-color: var(--accent); }
+
+    .checker-btn {
+      background: var(--accent);
+      color: #ffffff;
+      border: none;
+      padding: 0 18px;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .checker-btn:hover { background: var(--accent-hover); }
+
+    .checker-feedback {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 0.85rem;
+      line-height: 1.5;
+      font-weight: 600;
+      display: none;
+    }
+
+    .checker-feedback.ok { display: block; background: var(--success-bg); color: var(--success); border: 1px solid var(--success); }
+    .checker-feedback.near { display: block; background: var(--warn-bg); color: var(--warn); border: 1px solid var(--warn); }
+    .checker-feedback.wrong { display: block; background: var(--danger-bg); color: var(--danger); border: 1px solid var(--danger); }
+
+    .solution-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+
+    .solution-title-wrap { display: flex; align-items: center; gap: 8px; }
+    .solution-header h2 { font-size: 0.95rem; font-weight: 700; color: var(--text-main); }
+
+    .progress-pill {
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--bg-subtle);
+      color: var(--accent);
+      border: 1px solid var(--border);
+    }
+
+    .step-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+
+    .nav-btn {
+      border: 1px solid var(--border);
+      background: var(--bg-subtle);
+      color: var(--text-main);
+      padding: 6px 11px;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.79rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .nav-btn:hover:not(:disabled) { background: var(--accent); color: #ffffff; border-color: var(--accent); }
+    .nav-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+
+    .steps-list { display: flex; flex-direction: column; gap: 10px; }
+
+    .step-item {
+      border: 1.5px solid var(--border);
+      background: var(--bg-panel);
+      border-radius: 12px;
+      padding: 13px 15px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      animation: fadeSlideIn 0.25s ease;
+    }
+
+    @keyframes fadeSlideIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .step-item.locked { display: none; }
+    .step-item:hover { border-color: var(--accent); }
+
+    .step-item.active {
+      border-color: var(--border-active);
+      background: var(--bg-card-active);
+      box-shadow: 0 4px 16px rgba(37, 99, 235, 0.12);
+    }
+
+    .step-head { display: flex; align-items: center; gap: 9px; margin-bottom: 6px; }
+
+    .step-num {
+      min-width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      background: var(--bg-subtle);
+      color: var(--accent);
+      font-size: 0.8rem;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .step-item.active .step-num { background: var(--accent); color: #ffffff; }
+    .step-title { font-weight: 700; font-size: 0.89rem; color: var(--text-main); }
+    .step-body { font-size: 0.87rem; line-height: 1.65; color: var(--text-muted); padding-left: 35px; }
+
+    .reveal-next-bar { margin-top: 10px; display: flex; gap: 8px; align-items: center; }
+
+    .reveal-next-btn {
+      flex: 1;
+      background: var(--accent);
+      color: #ffffff;
+      border: none;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .reveal-next-btn:hover { background: var(--accent-hover); }
+    .reveal-next-btn.hidden { display: none; }
+
+    .empty-steps-box {
+      text-align: center;
+      padding: 16px 14px;
+      border: 2px dashed var(--border);
+      border-radius: 12px;
+      background: var(--bg-subtle);
+      margin-bottom: 4px;
+    }
+
+    .empty-steps-box p { font-size: 0.85rem; color: var(--text-muted); line-height: 1.55; }
+    .empty-steps-box.hidden { display: none; }
+
+    .answer-box {
+      margin-top: 10px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: var(--success-bg);
+      border: 1.5px solid var(--success);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .answer-label { font-size: 0.85rem; font-weight: 700; color: var(--success); }
+    .tln-grid { display: inline-flex; gap: 4px; }
+
+    .tln-cell {
+      width: 30px;
+      height: 34px;
+      border: 2px solid var(--success);
+      border-radius: 6px;
+      background: var(--bg-panel);
+      color: var(--text-main);
+      font-weight: 800;
+      font-size: 1rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Right column: 3D Stage */
+    .stage-pane {
+      position: relative;
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      min-height: 500px;
+    }
+
+    #canvas-wrap { position: relative; flex: 1; width: 100%; height: 100%; min-height: 380px; }
+
+    .stage-hud-top {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      right: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      pointer-events: none;
+      gap: 8px;
+      z-index: 5;
+    }
+
+    .hud-pill {
+      pointer-events: auto;
+      background: rgba(15, 23, 42, 0.82);
+      color: #f8fafc;
+      padding: 7px 12px;
+      border-radius: 10px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      max-width: 68%;
+      line-height: 1.4;
+    }
+
+    .hud-watermark {
+      pointer-events: none;
+      background: rgba(30, 58, 138, 0.86);
+      color: #fde68a;
+      padding: 6px 11px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      border: 1px solid rgba(251, 191, 36, 0.45);
+      white-space: nowrap;
+    }
+
+    .stage-controls {
+      background: var(--bg-panel);
+      border-top: 1px solid var(--border);
+      padding: 10px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      z-index: 6;
+    }
+
+    .ctrl-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .ctrl-group { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+
+    .group-label {
+      font-size: 0.73rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      margin-right: 2px;
+    }
+
+    .ctrl-btn {
+      border: 1px solid var(--border);
+      background: var(--bg-subtle);
+      color: var(--text-main);
+      padding: 5px 10px;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.77rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .ctrl-btn:hover { border-color: var(--accent); color: var(--accent); }
+    .ctrl-btn.on { background: var(--accent); border-color: var(--accent); color: #ffffff; }
+
+    .sliders-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(120px, 1fr));
+      gap: 10px;
+      padding-top: 8px;
+      border-top: 1px dashed var(--border);
+    }
+
+    .slider-item {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .slider-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .slider-val { color: var(--accent); font-weight: 700; }
+
+    .slider-item input[type="range"] {
+      width: 100%;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
+    @media (max-width: 1120px) {
+      .sliders-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 960px) {
+      .workspace { grid-template-columns: 1fr; height: auto; }
+      .stage-pane { order: -1; height: 540px; }
+      .left-pane { overflow-y: visible; padding-right: 0; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand-group">
+      <div class="brand-badge">
+        <span class="brand-dot"></span>
+        <span>Cô Ngọc Toán trường Nguyễn Du • Học liệu 3D Toán 12</span>
+      </div>
+      <div class="page-title">Bài toán thực tế Oxyz: Chiều dài dây cáp chống sét vuông góc mái che</div>
+    </div>
+    <div class="toolbar">
+      <button id="btn-toggle-solution" class="top-btn active-warn" type="button" title="Ẩn hoặc hiện toàn bộ lời giải">
+        👁️ <span>Hiện cả 4 bước</span>
+      </button>
+      <button id="btn-toggle-theme" class="top-btn" type="button" title="Chuyển giao diện Sáng / Tối">
+        🌙 <span>Chế độ Tối</span>
+      </button>
+      <button id="btn-fullscreen" class="top-btn" type="button" title="Mở toàn màn hình trình chiếu">
+        ⛶ <span>Trình chiếu</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <section class="left-pane">
+      <article class="card">
+        <div class="meta-tags">
+          <span class="tag">Toán 12 • GDPT 2018</span>
+          <span class="tag">Chương 5: Phương pháp tọa độ Oxyz</span>
+          <span class="tag gold">Dạng: Trả lời ngắn • Vận dụng</span>
+        </div>
+        <div class="problem-text">
+          Trong không gian $Oxyz$ (đơn vị trên mỗi trục là mét), mặt đất trùng với mặt phẳng $(Oxy)$. Một mái che hình chữ nhật $ABCD$ nghiêng đón nắng có các đỉnh
+          $A(0;0;6)$, $B(8;0;6)$, $C(8;6;10)$, $D(0;6;10)$.
+          Một cột chống sét thẳng đứng gắn trên tường có chân cột $M(4;0;0)$ và đỉnh $I(4;0;15)$. Người ta kéo một sợi dây cáp thép thẳng ngắn nhất từ đỉnh cột $I$ đến mặt phẳng chứa mái che $(ABCD)$ tại điểm neo $H$.
+        </div>
+        <div class="problem-question">
+          Yêu cầu: Tính độ dài đoạn dây cáp $IH$ (đơn vị: mét, làm tròn kết quả đến hàng phần trăm).
+        </div>
+      </article>
+
+      <article class="checker-card">
+        <div class="checker-title">
+          <span>✍️ Tự kiểm tra đáp số Trả lời ngắn</span>
+          <span class="checker-hint-sub">Nhập số thập phân (dùng dấu phẩy hoặc chấm)</span>
+        </div>
+        <div class="checker-row">
+          <input id="student-answer" class="checker-input" type="text" inputmode="decimal" placeholder="Ví dụ: 7,49" autocomplete="off" />
+          <button id="btn-check-answer" class="checker-btn" type="button">Kiểm tra</button>
+        </div>
+        <div id="checker-feedback" class="checker-feedback" role="status" aria-live="polite"></div>
+      </article>
+
+      <article id="solution-card" class="card">
+        <div class="solution-header">
+          <div class="solution-title-wrap">
+            <h2>Lời giải mở hé từng bước</h2>
+            <span id="progress-pill" class="progress-pill">Đã mở: 0/4 bước</span>
+          </div>
+          <div class="step-actions">
+            <button id="btn-collapse-all" class="nav-btn" type="button" disabled>Thu gọn (0/4)</button>
+            <button id="btn-show-all" class="nav-btn" type="button">Mở hết</button>
+          </div>
+        </div>
+
+        <div id="empty-steps-box" class="empty-steps-box">
+          <p>Đang ẩn lời giải để học sinh tự quan sát mô hình 3D và nháp đáp số trước. Bấm nút bên dưới để mở hé <strong>từng bước giải một</strong>.</p>
+        </div>
+
+        <div class="steps-list" id="steps-list">
+          <div class="step-item locked" data-step="0">
+            <div class="step-head">
+              <span class="step-num">1</span>
+              <span class="step-title">Lập cặp vectơ chỉ phương của mái che $(ABCD)$</span>
+            </div>
+            <div class="step-body">
+              Từ tọa độ các đỉnh $A(0;0;6)$, $B(8;0;6)$, $D(0;6;10)$ ta có:
+              $$\overrightarrow{AB} = (8; 0; 0), \quad \overrightarrow{AD} = (0; 6; 4)$$
+              Ta thấy $\overrightarrow{AB} \cdot \overrightarrow{AD} = 0$ nên $ABCD$ là hình chữ nhật nghiêng khoảng $33,7^\circ$ so với mặt đất $(Oxy)$.
+            </div>
+          </div>
+
+          <div class="step-item locked" data-step="1">
+            <div class="step-head">
+              <span class="step-num">2</span>
+              <span class="step-title">Tìm vectơ pháp tuyến và phương trình mặt phẳng $(ABCD)$</span>
+            </div>
+            <div class="step-body">
+              Tính tích có hướng: $\left[\overrightarrow{AB}, \overrightarrow{AD}\right] = (0; -32; 48)$.<br/>
+              Chọn vectơ pháp tuyến gọn của mặt phẳng $(ABCD)$ là $\vec{n} = (0; -2; 3)$.<br/>
+              Mặt phẳng $(ABCD)$ đi qua $A(0;0;6)$ có phương trình:
+              $$-2(y - 0) + 3(z - 6) = 0 \iff 2y - 3z + 18 = 0$$
+            </div>
+          </div>
+
+          <div class="step-item locked" data-step="2">
+            <div class="step-head">
+              <span class="step-num">3</span>
+              <span class="step-title">Xác định điểm neo $H$ (hình chiếu vuông góc của $I$ lên mái che)</span>
+            </div>
+            <div class="step-body">
+              Sợi dây cáp ngắn nhất khi $IH \perp (ABCD)$. Đường thẳng $IH$ qua $I(4;0;15)$ nhận $\vec{n} = (0; -2; 3)$ làm vectơ chỉ phương nên $H(4;\, -2t;\, 15 + 3t)$.<br/>
+              Thay vào phương trình $(ABCD)$: $2(-2t) - 3(15 + 3t) + 18 = 0 \iff -13t = 27 \iff t = - \frac{27}{13}$.<br/>
+              Suy ra điểm neo $H = \left(4;\, \frac{54}{13};\, \frac{114}{13}\right) \approx (4;\, 4.15;\, 8.77)$ nằm gọn bên trong hình chữ nhật mái che $ABCD$.
+            </div>
+          </div>
+
+          <div class="step-item locked" data-step="3">
+            <div class="step-head">
+              <span class="step-num">4</span>
+              <span class="step-title">Tính độ dài đoạn dây cáp $IH$ và điền đáp số Trả lời ngắn</span>
+            </div>
+            <div class="step-body">
+              Áp dụng công thức khoảng cách từ điểm $I(4;0;15)$ đến mặt phẳng $(ABCD): 2y - 3z + 18 = 0$:
+              $$IH = d\big(I, (ABCD)\big) = \frac{|2\cdot 0 - 3\cdot 15 + 18|}{\sqrt{0^2 + 2^2 + (-3)^2}} = \frac{27}{\sqrt{13}} = \frac{27 \sqrt{13}}{13} \approx 7.4885\text{ (m)}$$
+              <div class="answer-box">
+                <span class="answer-label">Đáp số làm tròn đến hàng phần trăm:</span>
+                <div class="tln-grid" aria-label="Đáp số trả lời ngắn">
+                  <span class="tln-cell">7</span><span class="tln-cell">,</span><span class="tln-cell">4</span><span class="tln-cell">9</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="reveal-next-bar">
+          <button id="btn-reveal-next" class="reveal-next-btn" type="button">➕ Mở Bước 1 / 4</button>
+        </div>
+      </article>
+    </section>
+
+    <!-- Right Column: 3D Stage -->
+    <section class="stage-pane">
+      <div id="canvas-wrap">
+        <div class="stage-hud-top">
+          <div class="hud-pill" id="hud-caption">Chế độ lớp học: Xoay 3D tự do hoặc chọn góc nhìn chuẩn bên dưới</div>
+          <div class="hud-watermark">cô Ngọc Toán trường Nguyễn Du</div>
+        </div>
+      </div>
+
+      <div class="stage-controls">
+        <!-- Row 1: Standard Camera Views & Quick Toggles -->
+        <div class="ctrl-row">
+          <div class="ctrl-group">
+            <span class="group-label">Góc nhìn:</span>
+            <button id="view-iso" class="ctrl-btn on" type="button" title="Góc nhìn phối cảnh 3D chuẩn">↺ 3D Chuẩn</button>
+            <button id="view-top" class="ctrl-btn" type="button" title="Nhìn thẳng từ trên xuống mặt phẳng Oxy">⬇ Trên (Oxy)</button>
+            <button id="view-oyz" class="ctrl-btn" type="button" title="Nhìn ngang theo phương Ox để thấy rõ IH vuông góc mái">➡ Ngang (Oyz)</button>
+            <button id="view-oxz" class="ctrl-btn" type="button" title="Nhìn thẳng từ mặt trước Oxz">⬆ Trước (Oxz)</button>
+          </div>
+          <div class="ctrl-group">
+            <button id="btn-autorotate" class="ctrl-btn" type="button" title="Bật hoặc tắt tự xoay chậm">🔄 Tự xoay</button>
+            <button id="btn-labels" class="ctrl-btn on" type="button">🏷️ Nhãn</button>
+            <button id="btn-axes" class="ctrl-btn on" type="button">📐 Oxyz</button>
+          </div>
+        </div>
+
+        <!-- Row 2: 4 Fine-Grained 3D Display Sliders -->
+        <div class="sliders-grid">
+          <label class="slider-item">
+            <div class="slider-head"><span>Cỡ nhãn đỉnh</span><span id="val-label-size" class="slider-val">1.0x</span></div>
+            <input id="slider-label-size" type="range" min="0.6" max="1.6" step="0.1" value="1.0" />
+          </label>
+          <label class="slider-item">
+            <div class="slider-head"><span>Độ dày nét/cột</span><span id="val-thickness" class="slider-val">1.2x</span></div>
+            <input id="slider-thickness" type="range" min="0.6" max="2.2" step="0.1" value="1.2" />
+          </label>
+          <label class="slider-item">
+            <div class="slider-head"><span>Tốc độ xoay</span><span id="val-rot-speed" class="slider-val">0.9x</span></div>
+            <input id="slider-rot-speed" type="range" min="0.3" max="2.0" step="0.1" value="0.9" />
+          </label>
+          <label class="slider-item">
+            <div class="slider-head"><span>Độ mờ mái che</span><span id="val-opacity" class="slider-val">38%</span></div>
+            <input id="opacity-slider" type="range" min="0.1" max="0.85" step="0.05" value="0.38" />
+          </label>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+      }
+    }
+  </script>
+
+  <script type="module">
+    import * as THREE from 'three';
+    import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+
+    const GEO = {"points": {"O": [0.0, 0.0, -0.0], "A": [0.0, 6.0, -0.0], "B": [8.0, 6.0, -0.0], "C": [8.0, 10.0, -6.0], "D": [0.0, 10.0, -6.0], "I": [4.0, 15.0, -0.0], "H": [4.0, 8.7692, -4.1538], "M": [4.0, 0.0, -0.0], "B0": [8.0, 0.0, -0.0], "C0": [8.0, 0.0, -6.0], "D0": [0.0, 0.0, -6.0], "G": [4.0, 8.0, -3.0], "nTip": [4.0, 10.6626, -1.225]}, "rightAngle": {"vertex": [4.0, 8.7692, -4.1538], "dir1": [0.0, 0.8321, 0.5547], "dir2": [0.0, 0.5547, -0.8321], "dir3": [1.0, 0.0, -0.0]}, "exact": {"t_latex": "- \\frac{27}{13}", "H_latex": "\\left(4;\\, \\frac{54}{13};\\, \\frac{114}{13}\\right)", "H_approx": "(4;\\, 4.15;\\, 8.77)", "dist_latex": "\\frac{27 \\sqrt{13}}{13}", "dist_float": "7.4885", "dist_round2_num": 7.49, "dist_round2": "7.49", "dist_vn": "7,49", "alpha_deg": "33,7"}};
+    const V = (k) => new THREE.Vector3(...GEO.points[k]);
+    const TOTAL_STEPS = 4;
+
+    const wrap = document.getElementById('canvas-wrap');
+    const scene = new THREE.Scene();
+
+    const camera = new THREE.PerspectiveCamera(42, wrap.clientWidth / wrap.clientHeight, 0.1, 300);
+    camera.position.set(20, 15, 17);
+
+    const renderer = new THREE.WebGLRenderer({ antialias: true });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.setSize(wrap.clientWidth, wrap.clientHeight);
+    wrap.appendChild(renderer.domElement);
+
+    const controls = new OrbitControls(camera, renderer.domElement);
+    controls.enableDamping = true;
+    controls.dampingFactor = 0.07;
+    controls.rotateSpeed = 0.9;
+    controls.autoRotate = false;
+    controls.autoRotateSpeed = 1.6;
+    controls.target.set(4, 7.5, -3);
+
+    scene.add(new THREE.AmbientLight(0xffffff, 0.88));
+    const dirLight = new THREE.DirectionalLight(0xffffff, 0.9);
+    dirLight.position.set(18, 30, 16);
+    scene.add(dirLight);
+
+    let gridHelper = new THREE.GridHelper(28, 28, 0x94a3b8, 0xdbe4f0);
+    gridHelper.position.set(4, 0, -3);
+    scene.add(gridHelper);
+
+    const groundMat = new THREE.MeshBasicMaterial({
+      color: 0xe2e8f0,
+      transparent: true,
+      opacity: 0.25,
+      side: THREE.DoubleSide,
+      depthWrite: false
+    });
+    const groundMesh = new THREE.Mesh(new THREE.PlaneGeometry(24, 20), groundMat);
+    groundMesh.rotation.x = -Math.PI / 2;
+    groundMesh.position.set(4, -0.01, -3);
+    scene.add(groundMesh);
+
+    const axesGroup = new THREE.Group();
+    function addAxis(dir, len, colorHex) {
+      axesGroup.add(new THREE.ArrowHelper(dir.clone().normalize(), new THREE.Vector3(0, 0, 0), len, colorHex, 0.85, 0.42));
+    }
+    addAxis(new THREE.Vector3(1, 0, 0), 12.5, 0xef4444);
+    addAxis(new THREE.Vector3(0, 0, -1), 10.5, 0x10b981);
+    addAxis(new THREE.Vector3(0, 1, 0), 18.5, 0x3b82f6);
+    scene.add(axesGroup);
+
+    function makeLine(p1, p2, color, dashed = false) {
+      const geom = new THREE.BufferGeometry().setFromPoints([p1, p2]);
+      const mat = dashed
+        ? new THREE.LineDashedMaterial({ color, dashSize: 0.45, gapSize: 0.28 })
+        : new THREE.LineBasicMaterial({ color });
+      const line = new THREE.Line(geom, mat);
+      if (dashed) line.computeLineDistances();
+      return line;
+    }
+
+    // Scalable cylinder builder (so thickness slider updates radial thickness cleanly without changing length!)
+    const scalableTubes = [];
+    function makeScalableTube(p1, p2, baseRadius, color) {
+      const dir = new THREE.Vector3().subVectors(p2, p1);
+      const len = dir.length();
+      const geom = new THREE.CylinderGeometry(baseRadius, baseRadius, len, 14);
+      const mat = new THREE.MeshStandardMaterial({ color, roughness: 0.35, metalness: 0.15 });
+      const mesh = new THREE.Mesh(geom, mat);
+      mesh.position.copy(p1).add(p2).multiplyScalar(0.5);
+      mesh.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), dir.clone().normalize());
+      scalableTubes.push(mesh);
+      return mesh;
+    }
+
+    const pillarGroup = new THREE.Group();
+    [['A', 'O'], ['B', 'B0'], ['C', 'C0'], ['D', 'D0']].forEach(([top, bot]) => {
+      pillarGroup.add(makeLine(V(top), V(bot), 0x94a3b8, true));
+    });
+    scene.add(pillarGroup);
+
+    const pA = V('A'), pB = V('B'), pC = V('C'), pD = V('D');
+    const roofGeom = new THREE.BufferGeometry();
+    roofGeom.setAttribute('position', new THREE.BufferAttribute(new Float32Array([
+      pA.x, pA.y, pA.z,  pB.x, pB.y, pB.z,  pC.x, pC.y, pC.z,
+      pA.x, pA.y, pA.z,  pC.x, pC.y, pC.z,  pD.x, pD.y, pD.z,
+    ]), 3));
+    roofGeom.computeVertexNormals();
+    const roofMat = new THREE.MeshStandardMaterial({
+      color: 0x3b82f6,
+      transparent: true,
+      opacity: 0.38,
+      side: THREE.DoubleSide,
+      depthWrite: false,
+      roughness: 0.4
+    });
+    scene.add(new THREE.Mesh(roofGeom, roofMat));
+
+    const edgeAB = makeScalableTube(pA, pB, 0.08, 0x1d4ed8);
+    const edgeBC = makeScalableTube(pB, pC, 0.075, 0x1d4ed8);
+    const edgeCD = makeScalableTube(pC, pD, 0.075, 0x1d4ed8);
+    const edgeDA = makeScalableTube(pD, pA, 0.08, 0x1d4ed8);
+    scene.add(edgeAB, edgeBC, edgeCD, edgeDA);
+
+    const mastTube = makeScalableTube(V('M'), V('I'), 0.13, 0x64748b);
+    scene.add(mastTube);
+
+    const cableTube = makeScalableTube(V('I'), V('H'), 0.11, 0xef4444);
+    scene.add(cableTube);
+
+    const nDir = V('nTip').clone().sub(V('G'));
+    const normalArrow = new THREE.ArrowHelper(nDir.clone().normalize(), V('G'), nDir.length(), 0xf59e0b, 0.85, 0.42);
+    scene.add(normalArrow);
+
+    const raGroup = new THREE.Group();
+    const raV = new THREE.Vector3(...GEO.rightAngle.vertex);
+    const raUp = new THREE.Vector3(...GEO.rightAngle.dir1).multiplyScalar(0.95);
+    const raD2 = new THREE.Vector3(...GEO.rightAngle.dir2).multiplyScalar(0.95);
+    raGroup.add(new THREE.Line(
+      new THREE.BufferGeometry().setFromPoints([
+        raV.clone().add(raUp),
+        raV.clone().add(raUp).add(raD2),
+        raV.clone().add(raD2)
+      ]),
+      new THREE.LineBasicMaterial({ color: 0xf59e0b })
+    ));
+    scene.add(raGroup);
+
+    const pointColors = {
+      A: 0x1d4ed8, B: 0x1d4ed8, C: 0x1d4ed8, D: 0x1d4ed8,
+      I: 0xdc2626, H: 0x059669, M: 0x64748b, O: 0x475569
+    };
+    const pointMeshes = {};
+    Object.entries(pointColors).forEach(([name, col]) => {
+      const sph = new THREE.Mesh(
+        new THREE.SphereGeometry(name === 'I' || name === 'H' ? 0.28 : 0.2, 20, 20),
+        new THREE.MeshStandardMaterial({ color: col })
+      );
+      sph.position.copy(V(name));
+      scene.add(sph);
+      pointMeshes[name] = sph;
+    });
+
+    const labelsGroup = new THREE.Group();
+    let labelScaleFactor = 1.0;
+    const BASE_LABEL_W = 4.5;
+    const BASE_LABEL_H = 1.18;
+
+    const labelSpecs = [
+      { text: 'O', pos: V('O').add(new THREE.Vector3(-0.7, 0.4, 0.7)), color: '#475569' },
+      { text: 'A(0;0;6)', pos: V('A').add(new THREE.Vector3(-1.3, 0.6, 0.6)), color: '#1d4ed8' },
+      { text: 'B(8;0;6)', pos: V('B').add(new THREE.Vector3(1.3, 0.6, 0.6)), color: '#1d4ed8' },
+      { text: 'C(8;6;10)', pos: V('C').add(new THREE.Vector3(1.4, 0.7, -0.6)), color: '#1d4ed8' },
+      { text: 'D(0;6;10)', pos: V('D').add(new THREE.Vector3(-1.4, 0.7, -0.6)), color: '#1d4ed8' },
+      { text: 'I(4;0;15)', pos: V('I').add(new THREE.Vector3(0, 1.0, 0)), color: '#dc2626' },
+      { text: 'H', pos: V('H').add(new THREE.Vector3(0.85, 0.45, -0.75)), color: '#059669' },
+      { text: 'M(4;0;0)', pos: V('M').add(new THREE.Vector3(0.9, 0.4, 0.9)), color: '#64748b' },
+      { text: 'x', pos: new THREE.Vector3(13.1, 0.3, 0), color: '#ef4444' },
+      { text: 'y', pos: new THREE.Vector3(0, 0.3, -11.1), color: '#10b981' },
+      { text: 'z', pos: new THREE.Vector3(0, 19.1, 0), color: '#3b82f6' },
+      { text: 'n = (0;-2;3)', pos: V('nTip').add(new THREE.Vector3(0, 0.65, 0)), color: '#d97706' },
+    ];
+
+    function createLabelSprite(text, textColor, isDark) {
+      const canvas = document.createElement('canvas');
+      const ctx = canvas.getContext('2d');
+      canvas.width = 320;
+      canvas.height = 84;
+      ctx.font = '700 32px "Be Vietnam Pro", Arial, sans-serif';
+      const tw = ctx.measureText(text).width;
+      const bw = Math.min(300, tw + 34);
+      const bx = (canvas.width - bw) / 2;
+
+      ctx.fillStyle = isDark ? 'rgba(15, 23, 42, 0.86)' : 'rgba(255, 255, 255, 0.92)';
+      ctx.strokeStyle = textColor;
+      ctx.lineWidth = 4;
+      ctx.beginPath();
+      ctx.roundRect(bx, 12, bw, 58, 16);
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.fillStyle = isDark ? '#f8fafc' : textColor;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(text, canvas.width / 2, 42);
+
+      const tex = new THREE.CanvasTexture(canvas);
+      const sprite = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, depthTest: false }));
+      sprite.scale.set(BASE_LABEL_W * labelScaleFactor, BASE_LABEL_H * labelScaleFactor, 1);
+      return sprite;
+    }
+
+    function rebuildLabels(isDark) {
+      while (labelsGroup.children.length) labelsGroup.remove(labelsGroup.children[0]);
+      labelSpecs.forEach(s => {
+        const sp = createLabelSprite(s.text, s.color, isDark);
+        sp.position.copy(s.pos);
+        labelsGroup.add(sp);
+      });
+    }
+    scene.add(labelsGroup);
+
+    function applyThickness(mult) {
+      scalableTubes.forEach(mesh => mesh.scale.set(mult, 1, mult));
+      Object.values(pointMeshes).forEach(sph => {
+        const s = 0.75 + 0.25 * mult;
+        sph.scale.set(s, s, s);
+      });
+    }
+    applyThickness(1.2);
+
+    function apply3DTheme(dark) {
+      scene.background = new THREE.Color(dark ? 0x0f172a : 0xf8fafc);
+      scene.remove(gridHelper);
+      gridHelper = new THREE.GridHelper(28, 28, dark ? 0x475569 : 0x94a3b8, dark ? 0x1e293b : 0xe2e8f0);
+      gridHelper.position.set(4, 0, -3);
+      scene.add(gridHelper);
+      groundMat.color.setHex(dark ? 0x1e293b : 0xe2e8f0);
+      rebuildLabels(dark);
+    }
+    apply3DTheme(false);
+
+    // Preset Standard Views
+    const PRESET_VIEWS = {
+      iso: {
+        pos: new THREE.Vector3(20, 15, 17),
+        target: new THREE.Vector3(4, 7.5, -3),
+        caption: 'Góc nhìn 3D chuẩn: Quan sát toàn cảnh mái che ABCD và cột chống sét MI'
+      },
+      top: {
+        pos: new THREE.Vector3(4, 34, -2.99),
+        target: new THREE.Vector3(4, 6, -3),
+        caption: 'Góc nhìn từ trên xuống (Oxy): Thấy rõ điểm neo H nằm gọn bên trong hình chữ nhật ABCD'
+      },
+      oyz: {
+        pos: new THREE.Vector3(28, 9.5, -3),
+        target: new THREE.Vector3(4, 9.5, -3),
+        caption: 'Góc nhìn ngang (Oyz): Thấy trực diện dây cáp IH vuông góc với mặt phẳng nghiêng (ABCD)!'
+      },
+      oxz: {
+        pos: new THREE.Vector3(4, 9.5, 24),
+        target: new THREE.Vector3(4, 9.5, -3),
+        caption: 'Góc nhìn mặt trước (Oxz): Quan sát độ cao cột chống sét I(4;0;15) và bề rộng mái 8 m'
+      }
+    };
+
+    const viewBtns = {
+      iso: document.getElementById('view-iso'),
+      top: document.getElementById('view-top'),
+      oyz: document.getElementById('view-oyz'),
+      oxz: document.getElementById('view-oxz')
+    };
+
+    function setActiveViewBtn(key) {
+      Object.entries(viewBtns).forEach(([k, btn]) => btn.classList.toggle('on', k === key));
+    }
+
+    function animateCameraTo(pos, target, captionText) {
+      desiredCamPos.copy(pos);
+      desiredTarget.copy(target);
+      lerpActive = true;
+      if (captionText) document.getElementById('hud-caption').textContent = captionText;
+    }
+
+    Object.entries(PRESET_VIEWS).forEach(([key, cfg]) => {
+      viewBtns[key].addEventListener('click', () => {
+        setActiveViewBtn(key);
+        animateCameraTo(cfg.pos, cfg.target, cfg.caption);
+      });
+    });
+
+    const OVERVIEW_CFG = {
+      caption: 'Chế độ lớp học: Xoay 3D tự do hoặc chọn góc nhìn chuẩn (Oxy / Oyz / Oxz) bên dưới',
+      camPos: PRESET_VIEWS.iso.pos.clone(),
+      target: PRESET_VIEWS.iso.target.clone(),
+      showNormal: false, showCable: true, showRA: true,
+      edgeABColor: 0x1d4ed8, edgeDAColor: 0x1d4ed8, roofColor: 0x3b82f6
+    };
+
+    const STEP_CONFIG = [
+      {
+        caption: 'Bước 1: Quan sát mái che chữ nhật ABCD và hai vectơ chỉ phương AB, AD',
+        camPos: new THREE.Vector3(20, 15, 17),
+        target: new THREE.Vector3(4, 7, -3),
+        showNormal: false, showCable: false, showRA: false,
+        edgeABColor: 0xf59e0b, edgeDAColor: 0xf59e0b, roofColor: 0x3b82f6
+      },
+      {
+        caption: 'Bước 2: Vectơ pháp tuyến n = (0; -2; 3) vuông góc với mặt phẳng mái che (ABCD)',
+        camPos: new THREE.Vector3(24, 12, -3.5),
+        target: new THREE.Vector3(4, 8, -3),
+        showNormal: true, showCable: false, showRA: false,
+        edgeABColor: 0x1d4ed8, edgeDAColor: 0x1d4ed8, roofColor: 0x2563eb
+      },
+      {
+        caption: 'Bước 3: Dựng dây cáp IH vuông góc với mặt phẳng (ABCD) tại điểm neo H bên trong mái',
+        camPos: new THREE.Vector3(23, 12.5, -5.5),
+        target: new THREE.Vector3(4, 10.5, -2.5),
+        showNormal: true, showCable: true, showRA: true,
+        edgeABColor: 0x1d4ed8, edgeDAColor: 0x1d4ed8, roofColor: 0x3b82f6
+      },
+      {
+        caption: 'Bước 4: Độ dài dây cáp ngắn nhất IH = d(I, (ABCD)) ≈ 7,49 m',
+        camPos: new THREE.Vector3(19, 14.5, 13),
+        target: new THREE.Vector3(4, 9.5, -3),
+        showNormal: false, showCable: true, showRA: true,
+        edgeABColor: 0x1d4ed8, edgeDAColor: 0x1d4ed8, roofColor: 0x10b981
+      }
+    ];
+
+    let revealedCount = 0;
+    let activeStep = -1;
+    let lerpActive = false;
+    const desiredCamPos = camera.position.clone();
+    const desiredTarget = controls.target.clone();
+
+    function applySceneConfig(cfg) {
+      setActiveViewBtn('iso');
+      normalArrow.visible = cfg.showNormal;
+      cableTube.visible = cfg.showCable;
+      raGroup.visible = cfg.showRA;
+      pointMeshes.H.visible = cfg.showCable;
+      edgeAB.material.color.setHex(cfg.edgeABColor);
+      edgeDA.material.color.setHex(cfg.edgeDAColor);
+      roofMat.color.setHex(cfg.roofColor);
+      animateCameraTo(cfg.camPos, cfg.target, cfg.caption);
+    }
+
+    const stepEls = Array.from(document.querySelectorAll('.step-item'));
+    const btnRevealNext = document.getElementById('btn-reveal-next');
+    const btnCollapseAll = document.getElementById('btn-collapse-all');
+    const btnShowAll = document.getElementById('btn-show-all');
+    const btnTopSol = document.getElementById('btn-toggle-solution');
+    const progressPill = document.getElementById('progress-pill');
+    const emptyBox = document.getElementById('empty-steps-box');
+
+    function syncStepUI() {
+      progressPill.textContent = `Đã mở: ${revealedCount}/${TOTAL_STEPS} bước`;
+      emptyBox.classList.toggle('hidden', revealedCount > 0);
+      btnCollapseAll.disabled = revealedCount === 0;
+      btnShowAll.disabled = revealedCount === TOTAL_STEPS;
+
+      stepEls.forEach((el, idx) => {
+        const unlocked = idx < revealedCount;
+        el.classList.toggle('locked', !unlocked);
+        el.classList.toggle('active', unlocked && idx === activeStep);
+      });
+
+      if (revealedCount < TOTAL_STEPS) {
+        btnRevealNext.classList.remove('hidden');
+        btnRevealNext.textContent = `➕ Mở Bước ${revealedCount + 1} / ${TOTAL_STEPS}`;
+      } else {
+        btnRevealNext.classList.add('hidden');
+      }
+
+      const isHiddenAll = revealedCount === 0;
+      btnTopSol.classList.toggle('active-warn', isHiddenAll);
+      btnTopSol.querySelector('span').textContent = isHiddenAll ? 'Hiện cả 4 bước' : 'Ẩn lời giải';
+    }
+
+    function focusStep(idx) {
+      if (idx < 0) {
+        activeStep = -1;
+        applySceneConfig(OVERVIEW_CFG);
+      } else {
+        activeStep = idx;
+        applySceneConfig(STEP_CONFIG[idx]);
+      }
+      syncStepUI();
+    }
+
+    btnRevealNext.addEventListener('click', () => {
+      if (revealedCount < TOTAL_STEPS) {
+        revealedCount += 1;
+        focusStep(revealedCount - 1);
+        stepEls[revealedCount - 1].scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+    });
+
+    btnCollapseAll.addEventListener('click', () => { revealedCount = 0; focusStep(-1); });
+    btnShowAll.addEventListener('click', () => { revealedCount = TOTAL_STEPS; focusStep(TOTAL_STEPS - 1); });
+
+    btnTopSol.addEventListener('click', () => {
+      if (revealedCount === 0) { revealedCount = TOTAL_STEPS; focusStep(0); }
+      else { revealedCount = 0; focusStep(-1); }
+    });
+
+    stepEls.forEach((el, idx) => {
+      el.addEventListener('click', () => { if (idx < revealedCount) focusStep(idx); });
+    });
+
+    // Student Answer Checker
+    const ansInput = document.getElementById('student-answer');
+    const ansBtn = document.getElementById('btn-check-answer');
+    const ansFeedback = document.getElementById('checker-feedback');
+    const EXPECTED = GEO.exact.dist_round2_num;
+
+    function checkStudentAnswer() {
+      const raw = ansInput.value.trim().replace(/m$/i, '').trim().replace(',', '.');
+      if (!raw) {
+        ansFeedback.className = 'checker-feedback near';
+        ansFeedback.textContent = '⚠️ Hãy nhập một số (ví dụ: 7,49) rồi bấm Kiểm tra.';
+        return;
+      }
+      const val = Number(raw);
+      if (Number.isNaN(val)) {
+        ansFeedback.className = 'checker-feedback wrong';
+        ansFeedback.textContent = '❌ Giá trị nhập vào chưa đúng định dạng số. Hãy nhập số thập phân như 7,49.';
+        return;
+      }
+      const diff = Math.abs(val - EXPECTED);
+      if (diff < 0.005) {
+        ansFeedback.className = 'checker-feedback ok';
+        ansFeedback.textContent = `✅ Chính xác tuyệt đối! Chiều dài dây cáp IH = 27√13 / 13 ≈ ${GEO.exact.dist_vn} m.`;
+        applySceneConfig(STEP_CONFIG[3]);
+      } else if (diff <= 0.05) {
+        ansFeedback.className = 'checker-feedback near';
+        ansFeedback.textContent = '🟡 Gần đúng rồi! Kiểm tra lại phép làm tròn đến chữ số hàng phần trăm nhé.';
+      } else {
+        ansFeedback.className = 'checker-feedback wrong';
+        ansFeedback.textContent = '❌ Chưa chính xác. Gợi ý: Lập phương trình mặt phẳng (ABCD) rồi dùng công thức khoảng cách d(I, (ABCD)), hoặc bấm "Mở Bước 1" bên dưới để xem gợi ý.';
+      }
+    }
+
+    ansBtn.addEventListener('click', checkStudentAnswer);
+    ansInput.addEventListener('keydown', (e) => { if (e.key === 'Enter') checkStudentAnswer(); });
+
+    // Theme & Fullscreen
+    const btnTheme = document.getElementById('btn-toggle-theme');
+    btnTheme.addEventListener('click', () => {
+      const nextDark = document.documentElement.getAttribute('data-theme') !== 'dark';
+      document.documentElement.setAttribute('data-theme', nextDark ? 'dark' : 'light');
+      btnTheme.innerHTML = nextDark ? '☀️ <span>Chế độ Sáng</span>' : '🌙 <span>Chế độ Tối</span>';
+      apply3DTheme(nextDark);
+    });
+
+    document.getElementById('btn-fullscreen').addEventListener('click', () => {
+      if (!document.fullscreenElement) document.documentElement.requestFullscreen?.();
+      else document.exitFullscreen?.();
+    });
+
+    // 3D Quick Toggles & Sliders
+    const btnAutoRot = document.getElementById('btn-autorotate');
+    btnAutoRot.addEventListener('click', () => {
+      controls.autoRotate = !controls.autoRotate;
+      btnAutoRot.classList.toggle('on', controls.autoRotate);
+    });
+
+    const btnLabels = document.getElementById('btn-labels');
+    btnLabels.addEventListener('click', () => {
+      labelsGroup.visible = !labelsGroup.visible;
+      btnLabels.classList.toggle('on', labelsGroup.visible);
+    });
+
+    const btnAxes = document.getElementById('btn-axes');
+    btnAxes.addEventListener('click', () => {
+      axesGroup.visible = !axesGroup.visible;
+      btnAxes.classList.toggle('on', axesGroup.visible);
+    });
+
+    document.getElementById('slider-label-size').addEventListener('input', (e) => {
+      labelScaleFactor = parseFloat(e.target.value);
+      document.getElementById('val-label-size').textContent = `${labelScaleFactor.toFixed(1)}x`;
+      labelsGroup.children.forEach(sp => {
+        sp.scale.set(BASE_LABEL_W * labelScaleFactor, BASE_LABEL_H * labelScaleFactor, 1);
+      });
+    });
+
+    document.getElementById('slider-thickness').addEventListener('input', (e) => {
+      const mult = parseFloat(e.target.value);
+      document.getElementById('val-thickness').textContent = `${mult.toFixed(1)}x`;
+      applyThickness(mult);
+    });
+
+    document.getElementById('slider-rot-speed').addEventListener('input', (e) => {
+      const spd = parseFloat(e.target.value);
+      document.getElementById('val-rot-speed').textContent = `${spd.toFixed(1)}x`;
+      controls.rotateSpeed = spd;
+      controls.autoRotateSpeed = spd * 1.8;
+    });
+
+    document.getElementById('opacity-slider').addEventListener('input', (e) => {
+      const op = parseFloat(e.target.value);
+      document.getElementById('val-opacity').textContent = `${Math.round(op * 100)}%`;
+      roofMat.opacity = op;
+    });
+
+    controls.addEventListener('start', () => {
+      lerpActive = false;
+      setActiveViewBtn('');
+    });
+
+    const ro = new ResizeObserver(() => {
+      if (!wrap.clientWidth || !wrap.clientHeight) return;
+      camera.aspect = wrap.clientWidth / wrap.clientHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(wrap.clientWidth, wrap.clientHeight);
+    });
+    ro.observe(wrap);
+
+    focusStep(-1);
+
+    function animate() {
+      requestAnimationFrame(animate);
+      if (lerpActive) {
+        camera.position.lerp(desiredCamPos, 0.08);
+        controls.target.lerp(desiredTarget, 0.08);
+        if (camera.position.distanceTo(desiredCamPos) < 0.05) lerpActive = false;
+      }
+      controls.update();
+      renderer.render(scene, camera);
+    }
+    animate();
+  </script>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const tryRender = () => {
+        if (window.renderMathInElement) {
+          renderMathInElement(document.body, {
+            delimiters: [
+              { left: '$$', right: '$$', display: true },
+              { left: '$', right: '$', display: false }
+            ],
+            throwOnError: false
+          });
+        } else {
+          setTimeout(tryRender, 150);
+        }
+      };
+      tryRender();
+    });
+  </script>
+</body>
+</html>
