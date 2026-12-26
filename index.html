@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kho Học Liệu 3D Toán — Cô Ngọc Toán trường Nguyễn Du</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --card: #ffffff;
+      --subtle: #eef3fa;
+      --border: #d8e2ef;
+      --text: #0f172a;
+      --muted: #475569;
+      --accent: #2563eb;
+      --accent-hover: #1d4ed8;
+      --gold: #b45309;
+      --gold-bg: #fef3c7;
+      --success: #059669;
+      --success-bg: #ecfdf5;
+      --shadow: 0 8px 24px rgba(15, 23, 42, 0.07);
+      --hero: linear-gradient(135deg, #1e3a8a 0%, #2563eb 60%, #0284c7 100%);
+    }
+    [data-theme="dark"] {
+      --bg: #0b1120;
+      --card: #111827;
+      --subtle: #1e293b;
+      --border: #293548;
+      --text: #f1f5f9;
+      --muted: #cbd5e1;
+      --accent: #3b82f6;
+      --accent-hover: #60a5fa;
+      --gold: #fbbf24;
+      --gold-bg: rgba(245, 158, 11, 0.15);
+      --success: #34d399;
+      --success-bg: rgba(16, 185, 129, 0.15);
+      --shadow: 0 10px 28px rgba(0, 0, 0, 0.4);
+      --hero: linear-gradient(135deg, #0f172a 0%, #1e3a8a 60%, #0369a1 100%);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Be Vietnam Pro', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+    .hero {
+      background: var(--hero);
+      color: #ffffff;
+      padding: 26px 20px 30px;
+      box-shadow: 0 4px 18px rgba(15, 23, 42, 0.2);
+    }
+    .hero-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .brand-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(251, 191, 36, 0.5);
+      color: #fde68a;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+    .hero h1 { font-size: 1.65rem; font-weight: 800; line-height: 1.25; margin-bottom: 6px; }
+    .hero p { font-size: 0.94rem; color: rgba(255, 255, 255, 0.9); max-width: 680px; line-height: 1.55; }
+    .theme-btn {
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      padding: 9px 14px;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 20px 16px 48px;
+    }
+    .controls-bar {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .grade-tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .grade-tab {
+      border: 1.5px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      padding: 9px 15px;
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      box-shadow: var(--shadow);
+      transition: all 0.15s ease;
+    }
+    .grade-tab .cnt {
+      font-size: 0.75rem;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--subtle);
+      color: var(--accent);
+    }
+    .grade-tab.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+    .grade-tab.active .cnt {
+      background: rgba(255, 255, 255, 0.22);
+      color: #ffffff;
+    }
+    .search-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .search-input {
+      flex: 1;
+      min-width: 220px;
+      padding: 11px 15px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.92rem;
+      outline: none;
+    }
+    .search-input:focus { border-color: var(--accent); }
+    .level-select {
+      padding: 10px 14px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 16px;
+    }
+    .lesson-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 17px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      transition: transform 0.16s ease, border-color 0.16s ease;
+    }
+    .lesson-card:hover { transform: translateY(-2px); border-color: var(--accent); }
+    .card-badges { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+    .badge {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--subtle);
+      color: var(--accent);
+    }
+    .badge.gold { background: var(--gold-bg); color: var(--gold); }
+    .badge.ready { background: var(--success-bg); color: var(--success); }
+    .card-title { font-size: 1rem; font-weight: 700; line-height: 1.4; margin-bottom: 6px; }
+    .card-desc { font-size: 0.86rem; color: var(--muted); line-height: 1.55; }
+    .card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border);
+    }
+    .code-lbl { font-size: 0.76rem; font-weight: 700; color: var(--muted); }
+    .open-btn {
+      background: var(--accent);
+      color: #ffffff;
+      text-decoration: none;
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .open-btn:hover { background: var(--accent-hover); }
+    .open-btn.soon {
+      background: var(--subtle);
+      color: var(--muted);
+      pointer-events: none;
+    }
+    .empty-state {
+      text-align: center;
+      padding: 38px 16px;
+      color: var(--muted);
+      background: var(--card);
+      border: 1.5px dashed var(--border);
+      border-radius: 14px;
+    }
+    footer {
+      text-align: center;
+      padding: 18px;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-inner">
+      <div>
+        <div class="brand-pill">★ Cô Ngọc Toán trường Nguyễn Du • GDPT 2018</div>
+        <h1>Kho Học Liệu Web 3D Tương Tác</h1>
+        <p>Chọn khối lớp và bài học để xoay mô hình 3D trực tiếp trên điện thoại, tự nhập đáp số kiểm tra và mở hé lời giải từng bước.</p>
+      </div>
+      <button id="btn-theme" class="theme-btn" type="button">🌙 Chế độ Tối</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="controls-bar">
+      <div class="grade-tabs" id="grade-tabs"></div>
+      <div class="search-row">
+        <input id="search-box" class="search-input" type="search" placeholder="Tìm theo tên bài, mã bài, chuyên đề (ví dụ: Oxyz, mái che, radar, hình nón...)" />
+        <select id="level-filter" class="level-select">
+          <option value="all">Tất cả mức độ</option>
+          <option value="Nhận biết">Nhận biết</option>
+          <option value="Thông hiểu">Thông hiểu</option>
+          <option value="Vận dụng">Vận dụng</option>
+          <option value="Vận dụng cao">Vận dụng cao</option>
+        </select>
+      </div>
+    </section>
+
+    <section class="grid" id="lesson-grid"></section>
+  </main>
+
+  <footer>
+    Kho học liệu số tương tác 3D • <strong>Cô Ngọc Toán trường Nguyễn Du</strong> • Mở mượt trên điện thoại &amp; máy tính lớp học
+  </footer>
+
+  <script>
+    // =========================================================================
+    // DANH SÁCH BÀI HỌC (Cô chỉ cần thêm 1 dòng mới vào mảng này khi có bài mới)
+    // =========================================================================
+    var LESSONS = [
+      {
+        code: '12_C5_VD_01',
+        grade: '12',
+        topic: 'Thực tế Oxyz - Khoảng cách',
+        level: 'Vận dụng',
+        format: 'Trả lời ngắn',
+        title: 'Chiều dài dây cáp chống sét vuông góc mái che ABCD',
+        desc: 'Tính khoảng cách ngắn nhất từ đỉnh cột chống sét I(4;0;15) đến mặt phẳng mái che chữ nhật nghiêng ABCD trong hệ trục Oxyz.',
+        path: 'Toan_12_GDPT2018/04_OnThi_TNTHPT_ThucTe_3D/12_C5_VD_DayCapMaiNha_Oxyz.html',
+        ready: true
+      },
+      {
+        code: '06_C4_TH_01',
+        grade: '6',
+        topic: 'Hình phẳng trực quan',
+        level: 'Thông hiểu',
+        format: 'Trả lời ngắn',
+        title: 'Diện tích mảnh vườn chữ nhật có lối đi hình bình hành',
+        desc: 'Mô hình 3D mảnh vườn kích thước 12 m × 8 m có lối đi hình bình hành rộng 2 m (tự động cập nhật từ 6:00 sáng).',
+        path: '',
+        ready: false
+      },
+      {
+        code: '09_C10_TH_01',
+        grade: '9',
+        topic: 'Hình trụ - Hình nón - Hình cầu',
+        level: 'Thông hiểu',
+        format: 'Trả lời ngắn',
+        title: 'Thể tích bể nước inox hình trụ & mặt cắt trục',
+        desc: 'Tính thể tích bể nước inox hình trụ bán kính 0,6 m, cao 1,8 m chuẩn ôn thi vào lớp 10 (tự động cập nhật từ 11:00).',
+        path: '',
+        ready: false
+      },
+      {
+        code: '10_C3_TH_01',
+        grade: '10',
+        topic: 'Hệ thức lượng tam giác thực tế',
+        level: 'Thông hiểu',
+        format: 'Trả lời ngắn',
+        title: 'Đo chiều cao ngọn tháp trên đồi bằng hai góc nâng',
+        desc: 'Mô hình 3D ngọn tháp và tia ngắm từ hai điểm giác kế cách nhau 40 m ứng dụng định lý sin (tự động cập nhật từ 13:00).',
+        path: '',
+        ready: false
+      },
+      {
+        code: '11_C4_TH_01',
+        grade: '11',
+        topic: 'Quan hệ song song không gian',
+        level: 'Thông hiểu',
+        format: 'Trả lời ngắn',
+        title: 'Giao tuyến song song & thiết diện hình thang trong hình chóp',
+        desc: 'Hình chóp S.ABCD đáy hình bình hành, tìm giao tuyến MN của (MBC) và (SAD) trong không gian 3D (tự động cập nhật từ 15:00).',
+        path: '',
+        ready: false
+      }
+    ];
+
+    var GRADES = [
+      { id: 'all', label: 'Tất cả 5 khối' },
+      { id: '6', label: 'Toán 6' },
+      { id: '9', label: 'Toán 9' },
+      { id: '10', label: 'Toán 10' },
+      { id: '11', label: 'Toán 11' },
+      { id: '12', label: 'Toán 12' }
+    ];
+
+    var currentGrade = 'all';
+    var tabsEl = document.getElementById('grade-tabs');
+    var gridEl = document.getElementById('lesson-grid');
+    var searchEl = document.getElementById('search-box');
+    var levelEl = document.getElementById('level-filter');
+
+    function renderTabs() {
+      tabsEl.innerHTML = '';
+      GRADES.forEach(function (g) {
+        var count = g.id === 'all'
+          ? LESSONS.length
+          : LESSONS.filter(function (x) { return x.grade === g.id; }).length;
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'grade-tab' + (currentGrade === g.id ? ' active' : '');
+        btn.innerHTML = '<span>' + g.label + '</span><span class="cnt">' + count + '</span>';
+        btn.addEventListener('click', function () {
+          currentGrade = g.id;
+          renderTabs();
+          renderGrid();
+        });
+        tabsEl.appendChild(btn);
+      });
+    }
+
+    function renderGrid() {
+      var q = searchEl.value.trim().toLowerCase();
+      var lv = levelEl.value;
+      var filtered = LESSONS.filter(function (item) {
+        if (currentGrade !== 'all' && item.grade !== currentGrade) return false;
+        if (lv !== 'all' && item.level !== lv) return false;
+        if (q) {
+          var hay = (item.code + ' ' + item.title + ' ' + item.topic + ' ' + item.desc).toLowerCase();
+          if (hay.indexOf(q) === -1) return false;
+        }
+        return true;
+      });
+
+      if (!filtered.length) {
+        gridEl.innerHTML = '<div class="empty-state" style="grid-column:1/-1">Chưa tìm thấy bài học phù hợp. Hãy thử chọn khối khác hoặc xóa từ khóa tìm kiếm.</div>';
+        return;
+      }
+
+      gridEl.innerHTML = filtered.map(function (item) {
+        var statusBadge = item.ready
+          ? '<span class="badge ready">✓ Sẵn sàng 3D</span>'
+          : '<span class="badge">⏳ Sắp tự động lên sóng</span>';
+        var btnHtml = item.ready
+          ? '<a class="open-btn" href="' + item.path + '">Mở mô hình 3D →</a>'
+          : '<span class="open-btn soon">Chờ tạo tự động</span>';
+        return (
+          '<article class="lesson-card">' +
+            '<div>' +
+              '<div class="card-badges">' +
+                '<span class="badge">Toán ' + item.grade + '</span>' +
+                '<span class="badge gold">' + item.level + ' • ' + item.format + '</span>' +
+                statusBadge +
+              '</div>' +
+              '<h2 class="card-title">' + item.title + '</h2>' +
+              '<p class="card-desc">' + item.desc + '</p>' +
+            '</div>' +
+            '<div class="card-footer">' +
+              '<span class="code-lbl">' + item.code + '</span>' +
+              btnHtml +
+            '</div>' +
+          '</article>'
+        );
+      }).join('');
+    }
+
+    searchEl.addEventListener('input', renderGrid);
+    levelEl.addEventListener('change', renderGrid);
+
+    var btnTheme = document.getElementById('btn-theme');
+    btnTheme.addEventListener('click', function () {
+      var dark = document.documentElement.getAttribute('data-theme') !== 'dark';
+      document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+      btnTheme.textContent = dark ? '☀️ Chế độ Sáng' : '🌙 Chế độ Tối';
+    });
+
+    renderTabs();
+    renderGrid();
+  </script>
+</body>
+</html>
