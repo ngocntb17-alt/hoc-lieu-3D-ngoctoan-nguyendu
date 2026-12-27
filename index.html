@@ -80,6 +80,32 @@
     }
     .hero h1 { font-size: 1.65rem; font-weight: 800; line-height: 1.25; margin-bottom: 6px; }
     .hero p { font-size: 0.94rem; color: rgba(255, 255, 255, 0.9); max-width: 680px; line-height: 1.55; }
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .submit-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #fbbf24;
+      color: #0f172a;
+      text-decoration: none;
+      padding: 9px 15px;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 700;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.18);
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+    .submit-btn:hover {
+      background: #f59e0b;
+      transform: translateY(-1px);
+    }
     .theme-btn {
       border: 1px solid rgba(255, 255, 255, 0.3);
       background: rgba(255, 255, 255, 0.14);
@@ -249,7 +275,10 @@
         <h1>Kho Học Liệu Web 3D Tương Tác</h1>
         <p>Chọn khối lớp và bài học để xoay mô hình 3D trực tiếp trên điện thoại, tự nhập đáp số kiểm tra và mở hé lời giải từng bước.</p>
       </div>
-      <button id="btn-theme" class="theme-btn" type="button">🌙 Chế độ Tối</button>
+      <div class="hero-actions">
+        <a class="submit-btn" href="https://docs.google.com/forms/d/1RHVw08kbh9Csmx8D-eD1Ir-Y-qqMV6gUz_JDTZsU8jw/viewform" target="_blank" rel="noopener noreferrer">📩 Gửi đề muốn xem 3D</a>
+        <button id="btn-theme" class="theme-btn" type="button">🌙 Chế độ Tối</button>
+      </div>
     </div>
   </header>
 
@@ -289,6 +318,39 @@
     "title": "Mái che hình chữ nhật ABCD có A(0;0;6), B(8;0;6), C(8;6;10), D(0;6;10). Cột...",
     "desc": "Mái che hình chữ nhật ABCD có A(0;0;6), B(8;0;6), C(8;6;10), D(0;6;10). Cột chống sét chân M(4;0;0), đỉnh I(4;0;15). Tính độ dài dây cáp ngắn nhất IH vu...",
     "path": "Toan_12_GDPT2018/04_OnThi_TNTHPT_ThucTe_3D/12_C5_VD_DayCapMaiNha_Oxyz.html",
+    "ready": true
+  },
+  {
+    "code": "12_C1_VDC_13",
+    "grade": "12",
+    "topic": "Thực tế 3D - GTLN/GTNN Thể tích",
+    "level": "Vận dụng cao",
+    "format": "Trả lời ngắn",
+    "title": "Cho tấm bìa tam giác đều ABC cạnh 48 cm, tâm O; A', B', C' là trung điểm BC...",
+    "desc": "Cho tấm bìa tam giác đều ABC cạnh 48 cm, tâm O; A', B', C' là trung điểm BC, CA, AB. Lấy M, N, P trên OA, OB, OC sao cho OM = ON = OP. Cắt bỏ 3 tứ giác...",
+    "path": "Toan_12_GDPT2018/04_OnThi_TNTHPT_ThucTe_3D/12_C1_VDC_13_GapTuDienTheTichMax.html",
+    "ready": true
+  },
+  {
+    "code": "09_C10_TH_01",
+    "grade": "9",
+    "topic": "Hình trụ - Hình nón - Hình cầu",
+    "level": "Thông hiểu",
+    "format": "Trả lời ngắn",
+    "title": "Một bể nước inox hình trụ có bán kính đáy R = 0,6 m và chiều cao h = 1,8 m....",
+    "desc": "Một bể nước inox hình trụ có bán kính đáy R = 0,6 m và chiều cao h = 1,8 m. Tính thể tích bể nước (đơn vị lít, lấy pi ≈ 3,14, làm tròn hàng đơn vị).",
+    "path": "Toan_09_GDPT2018/01_HinhTru_HinhNon_HinhCau/09_C10_TH_01_BeNuocInoxHinhTru.html",
+    "ready": true
+  },
+  {
+    "code": "06_C4_TH_01",
+    "grade": "6",
+    "topic": "Hình phẳng trực quan",
+    "level": "Thông hiểu",
+    "format": "Trả lời ngắn",
+    "title": "Một mảnh vườn hình chữ nhật dài 12 m, rộng 8 m, ở giữa làm một lối đi hình...",
+    "desc": "Một mảnh vườn hình chữ nhật dài 12 m, rộng 8 m, ở giữa làm một lối đi hình bình hành rộng 2 m chạy dọc theo chiều rộng. Tính diện tích phần đất trồng câ...",
+    "path": "Toan_06_GDPT2018/01_HinhPhang_TrucQuan/06_C4_TH_01_ManhVuonLoiDiHinhBinhHanh.html",
     "ready": true
   },
   {
@@ -589,17 +651,6 @@
     "ready": false
   },
   {
-    "code": "09_C10_TH_01",
-    "grade": "9",
-    "topic": "Hình trụ - Hình nón - Hình cầu",
-    "level": "Thông hiểu",
-    "format": "Trả lời ngắn",
-    "title": "Một bể nước inox hình trụ có bán kính đáy R = 0,6 m và chiều cao h = 1,8 m....",
-    "desc": "Một bể nước inox hình trụ có bán kính đáy R = 0,6 m và chiều cao h = 1,8 m. Tính thể tích bể nước (đơn vị lít, lấy pi ≈ 3,14, làm tròn hàng đơn vị).",
-    "path": "",
-    "ready": false
-  },
-  {
     "code": "09_C10_VD_02",
     "grade": "9",
     "topic": "Hình trụ - Hình nón - Hình cầu",
@@ -673,17 +724,6 @@
     "format": "Trả lời ngắn",
     "title": "Một bồn chứa xăng gồm phần thân hình trụ dài 4 m, bán kính 0,8 m và hai đầu...",
     "desc": "Một bồn chứa xăng gồm phần thân hình trụ dài 4 m, bán kính 0,8 m và hai đầu là hai nửa hình cầu bán kính 0,8 m. Tính diện tích toàn phần vỏ bồn (đơn vị...",
-    "path": "",
-    "ready": false
-  },
-  {
-    "code": "06_C4_TH_01",
-    "grade": "6",
-    "topic": "Hình phẳng trực quan",
-    "level": "Thông hiểu",
-    "format": "Trả lời ngắn",
-    "title": "Một mảnh vườn hình chữ nhật dài 12 m, rộng 8 m, ở giữa làm một lối đi hình...",
-    "desc": "Một mảnh vườn hình chữ nhật dài 12 m, rộng 8 m, ở giữa làm một lối đi hình bình hành rộng 2 m chạy dọc theo chiều rộng. Tính diện tích phần đất trồng câ...",
     "path": "",
     "ready": false
   },
