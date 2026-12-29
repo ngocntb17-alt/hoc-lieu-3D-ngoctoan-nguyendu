@@ -732,7 +732,7 @@
         function to3(x, y, z) { return new THREE.Vector3((x - 2) * sc, z * sc, (y - 1.5) * sc); }
         var A = to3(0,0,zc), B = to3(4,0,zc), C = to3(2,3,zc), G = to3(2, yG, zG);
 
-        var pill = document.getElementById('quiz-step-pill'), qEl = document.getElementById('quiz-question');
+        var pill = document.getElementById('quiz-pill'), qEl = document.getElementById('quiz-question');
         var msgEl = document.getElementById('quiz-msg'), btnNext = document.getElementById('btn-quiz-next');
         msgEl.className = 'quiz-msg'; msgEl.textContent = ''; btnNext.style.display = 'none';
 
