@@ -734,7 +734,7 @@
         function to3(dx, dy, yH) { return new THREE.Vector3(dx * sc, yH, -dy * sc); }
         var I = to3(0, 0, 0.5), A = to3(-t, -(t + k/t), 0.5), B = to3(t, t + k/t, 0.5);
 
-        var pill = document.getElementById('quiz-step-pill'), qEl = document.getElementById('quiz-question');
+        var pill = document.getElementById('quiz-pill'), qEl = document.getElementById('quiz-question');
         var msgEl = document.getElementById('quiz-msg'), btnNext = document.getElementById('btn-quiz-next');
         msgEl.className = 'quiz-msg'; msgEl.textContent = ''; btnNext.style.display = 'none';
 
