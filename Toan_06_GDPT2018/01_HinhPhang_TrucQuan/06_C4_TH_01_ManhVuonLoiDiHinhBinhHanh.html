@@ -598,16 +598,21 @@
       return grp;
     }
 
+    function disposeMatSafe(mat) {
+      if (!mat) return;
+      if (Array.isArray(mat)) { for (var i = 0; i < mat.length; i++) disposeMatSafe(mat[i]); return; }
+      if (mat.map && typeof mat.map.dispose === 'function') mat.map.dispose();
+      if (typeof mat.dispose === 'function') mat.dispose();
+    }
+
     function clearGroup(grp) {
       if (!grp) return;
+      if (grp === rootGroup) { smartEdges = []; hiddenEdgeEntries = []; }
       while (grp.children.length > 0) {
         var child = grp.children[0]; grp.remove(child);
         if (child.children && child.children.length) clearGroup(child);
-        if (child.geometry) child.geometry.dispose();
-        if (child.material) {
-          if (child.material.map) child.material.map.dispose();
-          child.material.dispose();
-        }
+        if (child.geometry && typeof child.geometry.dispose === 'function') child.geometry.dispose();
+        if (child.material) disposeMatSafe(child.material);
       }
     }
 
@@ -1028,10 +1033,11 @@
       });
       window.addEventListener('pointercancel', finishPen);
 
+      renderer.setClearColor(0xeef4fc, 1);
       threeReady = true;
       setCameraView('3d', 'view-3d');
       resizeStage();
-      LESSON.build3D(0);
+      try { LESSON.build3D(0); } catch (e) { console.error('build3D error:', e); }
       animate();
     }
 
@@ -1293,7 +1299,7 @@
     document.getElementById('sl-opacity').addEventListener('input', function () {
       var pct = parseInt(this.value, 10); state.planeOpacity = pct / 100;
       document.getElementById('lbl-opac-val').textContent = String(pct);
-      fadeMeshes.forEach(function (fm) { fm.material.opacity = state.planeOpacity; });
+      fadeMeshes.forEach(function (fm) { if (!fm || !fm.material) return; if (Array.isArray(fm.material)) fm.material.forEach(function(mm){ mm.opacity = state.planeOpacity; }); else fm.material.opacity = state.planeOpacity; });
     });
 
     window.addEventListener('keydown', function (e) {
