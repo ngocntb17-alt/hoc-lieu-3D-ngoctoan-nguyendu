@@ -796,7 +796,7 @@
         }
         if (document.getElementById('sl-unfold')) {
           document.getElementById('sl-unfold').value = Math.round(u * 100);
-          document.getElementById('unfold-val').textContent = Math.round(u * 100) + '%';
+          document.getElementById('lbl-unfold').textContent = Math.round(u * 100) + '%';
           document.getElementById('btn-unfold').classList.toggle('unfold-active', isUnf);
         }
         if (isUnf) {
@@ -816,7 +816,7 @@
         var P = new THREE.Vector3(rBase * Math.cos(Math.PI/2 + 4*Math.PI/3), 0, -rBase * Math.sin(Math.PI/2 + 4*Math.PI/3));
         var H1 = N.clone().lerp(P, 0.5);
 
-        var pill = document.getElementById('quiz-step-pill'), qEl = document.getElementById('quiz-question');
+        var pill = document.getElementById('quiz-pill'), qEl = document.getElementById('quiz-question');
         var msgEl = document.getElementById('quiz-msg'), btnNext = document.getElementById('btn-quiz-next');
         msgEl.className = 'quiz-msg'; msgEl.textContent = ''; btnNext.style.display = 'none';
 
