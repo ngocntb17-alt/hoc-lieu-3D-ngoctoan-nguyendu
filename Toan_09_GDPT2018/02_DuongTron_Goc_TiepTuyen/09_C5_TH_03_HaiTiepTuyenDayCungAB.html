@@ -850,7 +850,7 @@
         function pt(x, y) { return new THREE.Vector3((x - xShift) * sc, Hdisc + 0.25, -y * sc); }
         var O = pt(0, 0), M = pt(d, 0), H = pt(xH, 0), A = pt(xH, yA), B = pt(xH, -yA);
 
-        var pill = document.getElementById('quiz-step-pill'), qEl = document.getElementById('quiz-question');
+        var pill = document.getElementById('quiz-pill'), qEl = document.getElementById('quiz-question');
         var msgEl = document.getElementById('quiz-msg'), btnNext = document.getElementById('btn-quiz-next');
         msgEl.className = 'quiz-msg'; msgEl.textContent = ''; btnNext.style.display = 'none';
 
@@ -876,7 +876,7 @@
           setDrawStep(4); pill.textContent = 'Hoàn thành 3/3 ✓';
           qEl.innerHTML = '🎉 Tuyệt vời! Em đã nắm chắc toàn bộ tính chất hai tiếp tuyến cắt nhau và cách tính dây cung $AB$.';
         }
-        renderMathSafe(document.getElementById('quiz-banner'));
+        renderMathSafe(document.getElementById('quiz-hud'));
       }
     };
 
