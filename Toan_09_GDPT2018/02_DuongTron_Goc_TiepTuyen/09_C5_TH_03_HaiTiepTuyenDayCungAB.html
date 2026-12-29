@@ -364,6 +364,7 @@
       if (Math.abs(r - Math.round(r)) < 1e-6) return String(Math.round(r));
       return r.toFixed(d).replace(/\.?0+$/, '').replace('.', ',');
     }
+    function fmtVN(val, dec) { return fmtPlain(val, dec); }
     function renderKaTeX(el) {
       if (window.renderMathInElement && el) {
         window.renderMathInElement(el, {
@@ -375,6 +376,7 @@
         });
       }
     }
+    function renderMathSafe(el) { renderKaTeX(el); }
 
     // Core 3D Engine Variables
     var canvasWrap = document.getElementById('canvas-wrap');
@@ -382,10 +384,10 @@
     var fallbackEl = document.getElementById('webgl-fallback');
     var renderer, scene, perspCam, orthoCam, activeCam, controls, gridHelper, axesGroup;
     var rootGroup, unfoldGroup, quizGroup, pen3DGroup, penHitMeshes = [];
-    var labelSprites = [], dynamicRods = [], fadeMeshes = [], smartEdges = [];
+    var labelSprites = [], dynamicRods = [], fadeMeshes = [], smartEdges = [], hiddenEdgeEntries = [];
     var quizPickables = [], penStrokes = [], activeAnims = [];
     var threeReady = false;
-    var raycaster = new THREE.Raycaster();
+    var raycaster = (typeof THREE !== 'undefined') ? new THREE.Raycaster() : null;
     var pointerDownPos = { x: 0, y: 0 };
 
     function drawRoundedRect(ctx, x, y, w, h, r) {
@@ -505,6 +507,34 @@
       group.userData.dashedGroup = dashedGroup;
       smartEdges.push(group);
       return group;
+    }
+
+    function createAutoHiddenEdge(p1, p2, n1, n2, colorHex, stepTag) {
+      var g = createSmartEdge(p1, p2, 0.048, colorHex, [n1, n2], stepTag);
+      hiddenEdgeEntries.push(g);
+      return g;
+    }
+
+    function updateAutoHiddenEdges() {
+      if (!activeCam || !smartEdges || smartEdges.length === 0) return;
+      for (var i = 0; i < smartEdges.length; i++) {
+        var g = smartEdges[i];
+        var solid = g.userData.solidMesh, dashed = g.userData.dashedGroup;
+        if (!solid || !dashed) continue;
+        if (!state.autoHidden) {
+          solid.visible = true; dashed.visible = false;
+          continue;
+        }
+        var faces = g.userData.adjFaces || [];
+        var mid = solid.userData.mid || new THREE.Vector3();
+        var toCam = new THREE.Vector3().subVectors(activeCam.position, mid);
+        var anyFront = false;
+        for (var j = 0; j < faces.length; j++) {
+          if (faces[j] && faces[j].dot(toCam) > 0.001) { anyFront = true; break; }
+        }
+        solid.visible = anyFront;
+        dashed.visible = !anyFront;
+      }
     }
 
     function createPointDot(pos, radius, colorHex, stepTag) {
@@ -1011,6 +1041,7 @@
 
     function initThree() {
       if (typeof THREE === 'undefined') { fallbackEl.style.display = 'flex'; return; }
+      if (!raycaster) raycaster = new THREE.Raycaster();
       try { renderer = new THREE.WebGLRenderer({ canvas: canvasEl, antialias: true, alpha: false }); }
       catch (e) { fallbackEl.style.display = 'flex'; return; }
       renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
@@ -1093,20 +1124,29 @@
 
     function setCameraView(viewName, btnId) {
       if (!threeReady) return;
-      var dist = (LESSON.camDist ? LESSON.camDist() : 14);
-      if (viewName === 'sgk') {
-        switchCam('ortho');
-        activeCam.position.set(dist * 0.78, dist * 0.48, dist * 0.92);
-        activeCam.zoom = 1.05; activeCam.updateProjectionMatrix();
-        state.autoHidden = true; document.getElementById('btn-autohidden').classList.add('active');
+      if (LESSON.getCameraPreset) {
+        var pr = LESSON.getCameraPreset(viewName);
+        switchCam(pr.ortho ? 'ortho' : 'persp');
+        activeCam.position.copy(pr.pos);
+        if (pr.ortho) { activeCam.zoom = 1.05; activeCam.updateProjectionMatrix(); }
+        if (viewName === 'sgk') { state.autoHidden = true; document.getElementById('btn-autohidden').classList.add('active'); }
+        controls.target.copy(pr.target || new THREE.Vector3(0, 0, 0)); controls.update();
       } else {
-        switchCam('persp');
-        if (viewName === '3d') activeCam.position.set(dist * 0.74, dist * 0.54, dist * 0.82);
-        else if (viewName === 'top') activeCam.position.set(0.01, dist * 1.35, 0.01);
-        else if (viewName === 'side') activeCam.position.set(dist * 1.15, 0.6, 0.01);
-        else if (viewName === 'front') activeCam.position.set(0.01, 0.6, dist * 1.15);
+        var dist = (LESSON.camDist ? LESSON.camDist() : 14);
+        if (viewName === 'sgk') {
+          switchCam('ortho');
+          activeCam.position.set(dist * 0.78, dist * 0.48, dist * 0.92);
+          activeCam.zoom = 1.05; activeCam.updateProjectionMatrix();
+          state.autoHidden = true; document.getElementById('btn-autohidden').classList.add('active');
+        } else {
+          switchCam('persp');
+          if (viewName === '3d') activeCam.position.set(dist * 0.74, dist * 0.54, dist * 0.82);
+          else if (viewName === 'top') activeCam.position.set(0.01, dist * 1.35, 0.01);
+          else if (viewName === 'side') activeCam.position.set(dist * 1.15, 0.6, 0.01);
+          else if (viewName === 'front') activeCam.position.set(0.01, 0.6, dist * 1.15);
+        }
+        controls.target.set(0, 0, 0); controls.update();
       }
-      controls.target.set(0, 0, 0); controls.update();
       if (LESSON.updateHidden) LESSON.updateHidden();
       ['view-3d', 'view-sgk', 'view-top', 'view-side', 'view-front'].forEach(function (id) {
         var el = document.getElementById(id);
@@ -1335,7 +1375,9 @@
 
     window.addEventListener('resize', resizeStage);
     window.addEventListener('load', function () {
+      if (LESSON.initParams) LESSON.initParams();
       if (LESSON.bindSliders) LESSON.bindSliders();
+      renderKaTeX(document.querySelector('.left-col'));
       applyParams(PRESETS[0].p1, PRESETS[0].p2, PRESETS[0].p3, PRESETS[0].name, false);
       initThree();
     });
