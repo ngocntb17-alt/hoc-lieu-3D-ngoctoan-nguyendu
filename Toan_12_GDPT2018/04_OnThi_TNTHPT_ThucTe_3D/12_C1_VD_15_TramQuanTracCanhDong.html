@@ -742,7 +742,7 @@
         var N = A.clone().lerp(D, 0.5), M = B.clone().lerp(C, 0.5);
         var E = N.clone().add(new THREE.Vector3(m.xOpt * sc, 0, 0));
 
-        var pill = document.getElementById('quiz-step-pill'), qEl = document.getElementById('quiz-question');
+        var pill = document.getElementById('quiz-pill'), qEl = document.getElementById('quiz-question');
         var msgEl = document.getElementById('quiz-msg'), btnNext = document.getElementById('btn-quiz-next');
         msgEl.className = 'quiz-msg'; msgEl.textContent = ''; btnNext.style.display = 'none';
 
